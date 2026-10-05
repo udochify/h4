@@ -987,5 +987,5 @@ static void _vec3ToClosestFace(const Vec3d *v, int *face, double *sqd) {
 }
 
 double udo_test_vec3AzimuthRads(Vec3d p1, Vec3d p2) {
-    return _vec3AzimuthRads(p1, p2)
+    return _vec3AzimuthRads(p1, p2);
 }
