@@ -989,3 +989,21 @@ static void _vec3ToClosestFace(const Vec3d *v, int *face, double *sqd) {
 double udo_test_vec3AzimuthRads(Vec3d p1, Vec3d p2) {
     return _vec3AzimuthRads(p1, p2);
 }
+
+/**
+ * Encodes a latitude/longitude coordinate to the corresponding icosahedral
+ * face and containing 2D hex coordinates relative to that face center.
+ *
+ * This is the LatLng counterpart of _vec3ToHex2d: the coordinate is first
+ * converted to a unit vector on the sphere and then encoded with
+ * _vec3ToHex2d, so the result matches the encoding used by latLngToCell.
+ *
+ * @param g The latitude/longitude coordinates (in radians) to encode.
+ * @param res The desired H3 resolution for the encoding.
+ * @param face Output: The icosahedral face containing the coordinates.
+ * @param v Output: The 2D hex coordinates of the cell containing the point.
+ */
+void udo_latLngToHex2d(const LatLng *g, int res, int *face, Vec2d *v) {
+    Vec3d p = latLngToVec3(*g);
+    _vec3ToHex2d(&p, res, face, v);
+}
