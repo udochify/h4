@@ -83,5 +83,6 @@ Overage _adjustOverageClassII(FaceIJK *fijk, int res, int pentLeading4,
                               int substrate);
 Overage _adjustPentVertOverage(FaceIJK *fijk, int res);
 double udo_test_vec3AzimuthRads(Vec3d p1, Vec3d p2);
+void udo_latLngToHex2d(const LatLng *g, int res, int *face, Vec2d *v);
 
 #endif
