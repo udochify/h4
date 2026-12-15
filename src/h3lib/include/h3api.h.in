@@ -863,6 +863,14 @@ DECLSPEC H3Error H3_EXPORT(localIjToCell)(H3Index origin, const CoordIJ *ij,
                                           uint32_t mode, H3Index *out);
 /** @} */
 
+/** @defgroup cellToHex2d cellToHex2d
+ * Functions for cellToHex2d
+ * @{
+ */
+/** @brief Determines the 2D hex coordinates of an H3 cell center */
+DECLSPEC H3Error H3_EXPORT(cellToHex2d)(H3Index h3, int *face, Vec2d *v);
+/** @} */
+
 #ifdef __cplusplus
 }  // extern "C"
 #endif
