@@ -1525,3 +1525,24 @@ H3Error H3_EXPORT(childPosToCell)(int64_t childPos, H3Index parent,
 
     return E_SUCCESS;
 }
+
+/**
+ * Determines the 2D hex coordinates of an H3 cell center.
+ *
+ * @param h3 The H3 index of the cell.
+ * @param face Output: The icosahedral face containing the H3 cell.
+ * @param v Output: The 2D hex coordinates of the cell center.
+ * @return E_SUCCESS on success, or another H3Error code on failure.
+ */
+H3Error H3_EXPORT(cellToHex2d)(H3Index h3, int *face, Vec2d *v) {
+    FaceIJK fijk;
+    Vec3d *vec3;
+    int res = H3_GET_RESOLUTION(h3);
+    H3Error e = _h3ToFaceIjk(h3, &fijk);
+    if (e) {
+        return e;
+    }
+    _faceIjkToVec3(&fijk, res, vec3);
+    _vec3ToHex2d(&vec3, res, face, v);
+    return E_SUCCESS;
+}
