@@ -54,6 +54,8 @@
 /* For size_t */
 #include <stdlib.h>
 
+#include "vec2d.h"
+
 /*
  * H3 is compiled as C, not C++ code. `extern "C"` is needed for C++ code
  * to be able to use the library.
@@ -224,14 +226,6 @@ typedef struct {
     int i;  ///< i component
     int j;  ///< j component
 } CoordIJ;
-
-/** @struct Vec2d
- *  @brief 2D floating-point vector
- */
-typedef struct {
-    double x;  ///< x component
-    double y;  ///< y component
-} Vec2d;
 
 /** @defgroup latLngToCell latLngToCell
  * Functions for latLngToCell

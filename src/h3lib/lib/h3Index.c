@@ -1536,13 +1536,13 @@ H3Error H3_EXPORT(childPosToCell)(int64_t childPos, H3Index parent,
  */
 H3Error H3_EXPORT(cellToHex2d)(H3Index h3, int *face, Vec2d *v) {
     FaceIJK fijk;
-    Vec3d *vec3;
+    Vec3d vec3;
     int res = H3_GET_RESOLUTION(h3);
     H3Error e = _h3ToFaceIjk(h3, &fijk);
     if (e) {
         return e;
     }
-    _faceIjkToVec3(&fijk, res, vec3);
-    _vec3ToHex2d(&vec3, res, face, v);
+    _faceIjkToVec3(&fijk, res, &vec3);
+    udo_vec3ToHex2d(&vec3, res, face, v);
     return E_SUCCESS;
 }

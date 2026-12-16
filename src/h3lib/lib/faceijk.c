@@ -1007,3 +1007,18 @@ void udo_latLngToHex2d(const LatLng *g, int res, int *face, Vec2d *v) {
     Vec3d p = latLngToVec3(*g);
     _vec3ToHex2d(&p, res, face, v);
 }
+
+/**
+ * Encodes a coordinate on the sphere to the corresponding icosahedral face and
+ * containing 2D hex coordinates relative to that face center.
+ *
+ * Vec3d p is expected to be on the unit sphere.
+ *
+ * @param p The Vec3d coordinates to encode.
+ * @param res The desired H3 resolution for the encoding.
+ * @param face Output: The icosahedral face containing the coordinates.
+ * @param v Output: The 2D hex coordinates of the cell containing the point.
+ */
+void udo_vec3ToHex2d(const Vec3d *p, int res, int *face, Vec2d *v) {
+    _vec3ToHex2d(p, res, face, v);
+}
